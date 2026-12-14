@@ -86,7 +86,7 @@ bash "$HERE/03-transcribe-video.sh" -i "$VIDEO" -o "$OUTDIR" --model "$MODEL" --
 if [ "$TRANSLATE" -eq 1 ]; then
   if [ "$LANG_CODE" = "ar" ]; then FROM="ar"; TO="en"; else FROM="en"; TO="ar"; fi
   step "4/5 ترجمة الترجمة ($FROM → $TO)"
-  if bash "$HERE/08-translate-subtitles.sh" -i "$SRT" -o "$OUTDIR/episode_${TO}.srt" --from "$FROM" --to "$TO"; then
+  if bash "$HERE/08-translate-subtitles.sh" -i "$SRT" -o "$OUTDIR/episode_${TO}.srt" --from "$FROM" --to "$TO" --install-model; then
     SRT_TR="$OUTDIR/episode_${TO}.srt"
   else
     echo "الترجمة فشلت (موديل Argos مش متثبت؟). هنحرق الترجمة الأصلية." >&2

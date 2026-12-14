@@ -77,6 +77,8 @@ segments, info = model.transcribe(
     vad_filter=True,
     vad_parameters=dict(min_silence_duration_ms=500),
     beam_size=5,
+    condition_on_previous_text=False,   # بيمنع تكرار الجمل في الموديلات الصغيرة
+    no_speech_threshold=0.6,
 )
 
 def ts_srt(t):
@@ -122,5 +124,7 @@ echo "بيفرّغ بموديل $MODEL على $DEVICE ..."
 
 echo "الملفات الناتجة:"
 for f in "$OUTDIR/$base".srt "$OUTDIR/$base".txt "$OUTDIR/$base".vtt "$OUTDIR/$base".json; do
-  [ -f "$f" ] && echo "  - $f ($(du -h "$f" | cut -f1))"
+  if [ -f "$f" ]; then
+    echo "  - $f ($(du -h "$f" | cut -f1))"
+  fi
 done

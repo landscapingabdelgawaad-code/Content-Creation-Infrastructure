@@ -47,7 +47,7 @@ shopt -s nullglob
 files=()
 for e in $EXTS; do
   for f in "$IMAGES"/*."$e" "$IMAGES"/*."${e^^}"; do
-    [ -f "$f" ] && files+=("$f")
+    if [ -f "$f" ]; then files+=("$f"); fi
   done
 done
 shopt -u nullglob
