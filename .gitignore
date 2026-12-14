@@ -1,0 +1,26 @@
+# مخرجات التشغيل
+out/
+shorts/
+*.mp4
+*.wav
+*.m4a
+*.mp3
+
+# موديلات وأوزان
+*.onnx
+*.onnx.json
+*.pt
+*.bin
+*.gguf
+models/
+
+# بايثون
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# نظام
+.DS_Store
+Thumbs.db
+*.swp
